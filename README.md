@@ -91,9 +91,10 @@ Everything is configured with environment variables (see [`.env.example`](.env.e
 
 | What | Default | Variable |
 |---|---|---|
-| MySQL, published on the host | **3323** (container: 3306) | `CHAT_DB_PORT` |
+| MySQL, published on the host (loopback only) | **3323** (container: 3306) | `CHAT_DB_PORT` |
 | Backend → database | `jdbc:mysql://localhost:3323/chat_app` | `CHAT_DB_URL`, `CHAT_DB_USER`, `CHAT_DB_PASSWORD` |
 | Rust server listens on | `127.0.0.1:6969` | `CHAT_SERVER_BIND`, `CHAT_SERVER_PORT` |
+| Backend listens on | `127.0.0.1:9090` | `CHAT_BACKEND_BIND`, `CHAT_BACKEND_PORT` |
 | Rust server → backend | `127.0.0.1:9090` | `CHAT_BACKEND_HOST`, `CHAT_BACKEND_PORT` |
 | Clients → server | `127.0.0.1:6969` | `CHAT_SERVER_HOST`, `CHAT_SERVER_PORT` or `--host` / `--port` |
 
@@ -148,6 +149,9 @@ make e2e     # MySQL (Docker) + backend + server + clients, 8 scenarios
   `CHAT_SERVER_BIND=0.0.0.0` only on a trusted network. TLS is on the [roadmap](ROADMAP.md).
 - The author of a message is always the logged-in user of the connection, never a name sent by the client,
   and only members of a chat can write in it.
+- The backend protocol has no authentication (any peer can read a user's messages or send `SHUTDOWN`), so the
+  backend listens on `127.0.0.1` by default and Docker publishes MySQL on `127.0.0.1` only. Change
+  `CHAT_BACKEND_BIND` only for a backend that runs on another machine of a trusted network.
 - The credentials in `docker-compose.yml` and `application.properties` are for local development only.
 
 ## Roadmap

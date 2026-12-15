@@ -40,7 +40,7 @@ instead, create the database with that script and set `CHAT_DB_URL`, `CHAT_DB_US
 Start the components in this order, each in its own terminal (the backend must be up before the server):
 
 ```bash
-make run-backend    # Java backend, listens on 9090
+make run-backend    # Java backend, listens on 127.0.0.1:9090
 make run-server     # Rust server, listens on 127.0.0.1:6969
 make run-client     # Python client (full, protocol v2)
 make run-client-c   # C client (simple, protocol v1)

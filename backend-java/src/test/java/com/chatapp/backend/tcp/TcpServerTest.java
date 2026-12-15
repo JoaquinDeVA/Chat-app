@@ -8,6 +8,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetAddress;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -35,7 +36,7 @@ class TcpServerTest {
             return "echo:" + raw;
           }
         };
-    server = new TcpServer(0, echo);
+    server = new TcpServer(InetAddress.getLoopbackAddress(), 0, echo);
     serving = CompletableFuture.runAsync(server::serve);
   }
 

@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
@@ -31,14 +32,16 @@ public final class TcpServer implements AutoCloseable {
   private volatile boolean running = true;
 
   /**
-   * Binds the server socket.
+   * Binds the server socket. The protocol has no authentication, so callers should pass the
+   * loopback address unless the network is trusted.
    *
+   * @param bind interface to listen on
    * @param port port to listen on; 0 picks a free one (see {@link #getPort()})
    * @param dispatcher answers the messages
    * @throws IOException if the port cannot be bound
    */
-  public TcpServer(int port, RequestDispatcher dispatcher) throws IOException {
-    this.serverSocket = new ServerSocket(port);
+  public TcpServer(InetAddress bind, int port, RequestDispatcher dispatcher) throws IOException {
+    this.serverSocket = new ServerSocket(port, 50, bind);
     this.dispatcher = dispatcher;
   }
 

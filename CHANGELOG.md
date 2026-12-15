@@ -20,6 +20,8 @@ four languages) and was then reworked into a tested, documented project.
   the sockets and is tested with an in-memory backend.
 - Python client rewritten as a package with a controller separated from the curses screens; the C client
   rewritten on top of a small JSON toolkit and reduced to the simple (v1) feature set.
+- The Java backend (`CHAT_BACKEND_BIND`) and the MySQL container listen on `127.0.0.1` only: the backend
+  protocol has no authentication.
 - Names (users and chats) are plain ASCII identifiers.
 - Messages must be sent by a member of the chat.
 
