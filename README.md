@@ -1,10 +1,10 @@
-# Chat
+# Chat-app
 
 A terminal chat made of four programs in four languages that talk through small, documented
 protocols: two terminal clients (Python and C), a relay server in Rust and an application backend in Java
 on top of MySQL.
 
-[![CI](https://github.com/JoaquinDeVA/Chat-app/actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/JoaquinDeVA/Chat-app/actions/workflows/ci.yml/badge.svg)](https://github.com/JoaquinDeVA/Chat-app/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Table of contents
