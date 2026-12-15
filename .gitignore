@@ -16,13 +16,20 @@ client-c/tests/run_tests
 __pycache__/
 *.pyc
 .pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
 .venv/
+venv/
 # Conversations and images stored locally by the client
 client-python/chats/
 
 # ── Local configuration and notes ────────────────────────────────────────────
 .env
 dev.txt
+*.log
 
 # ── Editors, OS, tools ───────────────────────────────────────────────────────
 .idea/
