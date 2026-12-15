@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0 - 2026-12-15
 
 First public version. It started as a university practical on distributed programming (a chat in
 four languages) and was then reworked into a tested, documented project.
